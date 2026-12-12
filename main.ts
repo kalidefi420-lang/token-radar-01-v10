@@ -152,7 +152,7 @@ function brierLogloss(scores: number[], y: number[]): { brier: number; logloss: 
 
 // ---------------------------------------------------------------- snapshot
 const opts = args();
-const inDir = process.env.MAKEFUN_INPUT_DIR || opts.input ? dirname(resolve(opts.input || "")) : join(SCRIPT_DIR, "input");
+const inDir = process.env.MAKEFUN_INPUT_DIR || (opts.input ? dirname(resolve(opts.input)) : join(SCRIPT_DIR, "input"));
 const snapPath = opts.input || join(inDir, "snapshot.json");
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || opts.output || join(SCRIPT_DIR, "out"));
 const snap = JSON.parse(readFileSync(snapPath, "utf8"));
