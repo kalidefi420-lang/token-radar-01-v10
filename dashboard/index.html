@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Token Radar v10 — 198 pre-token protocols ranked</title><link rel="stylesheet" href="styles.css"></head><body>
+<div id="strip" class="strip"></div>
+<header><h1>Token Radar <span class="v">v10</span></h1><p class="sub" id="subtitle"></p>
+<div class="ctl"><span class="lbl">Ticket</span><span id="tickets"></span>
+<span class="sp"></span><button id="csvBtn">CSV</button><button id="jsonBtn">JSON</button>
+<nav id="tabs"><button data-t="board" class="on">Board</button><button data-t="ledger">Ledger</button><button data-t="live">Live tokens</button><button data-t="model">Model</button></nav></div></header>
+<section id="kpis" class="kpis"></section>
+<section id="panel-board" class="panel">
+<div id="ladders" class="ladders"></div>
+<div id="acct" class="acct"></div>
+<div id="hero" class="hero"></div>
+<div id="top4" class="top4"></div>
+<div id="sandbox" class="sandbox"><b>Farm sandbox</b><label>Deposit $<input id="sbDep" type="range" min="500" max="10000" step="500" value="5000"><span id="sbDepV">$5,000</span></label><label>Drop share <input id="sbDrop" type="range" min="5" max="12" step="1" value="7"><span id="sbDropV">7%</span></label><label>Weeks <input id="sbWk" type="range" min="4" max="26" step="1" value="12"><span id="sbWkV">12</span></label><button id="sbReset">Reset</button><span class="note">Re-renders verdicts below. Board default is $5,000 / 7% / 12 weeks.</span></div>
+<div id="filters" class="filters"><input id="q" placeholder="Search name…"><select id="fCat"><option value="">All categories</option></select><select id="fChain"><option value="">All chains</option></select><select id="fVer"><option value="">All verdicts</option><option>FARM</option><option>THIN</option><option>SKIP</option></select><label><input id="fWl" type="checkbox"> Watchlist only</label><span id="nRows" class="note"></span></div>
+<table id="board"><thead><tr id="headRow"></tr></thead><tbody id="board-body"></tbody></table>
+<div id="never" class="never"></div>
+<div id="neverfarm" class="never"></div>
+<div id="detail"></div>
+</section>
+<section id="panel-ledger" class="panel" hidden><h2>Ledger</h2><div id="ledgerAcct" class="acct"></div><p class="note">Every one of the 758 snapshot protocols sits in exactly one group above. Nothing is dropped silently. The portfolio planner was cut in v10 to fit the 65,536-byte dashboard budget; the farm table on each row still carries its own D* ticket.</p></section>
+<section id="panel-live" class="panel" hidden><h2>Live tokens — the 128 trading protocols</h2><p class="note">The curve is fitted on these. Sorted by TVL, biggest first.</p><table id="liveTab"><thead><tr><th>Name</th><th>TVL</th><th>Mcap</th><th>Multiple</th></tr></thead><tbody id="live-body"></tbody></table></section>
+<section id="panel-model" class="panel" hidden><h2>Model</h2><div id="modelLadders" class="ladders"></div><div id="calib" class="calib"></div><div id="appendix" class="appendix"></div></section>
+<script src="data.js"></script><script src="app.js"></script></body></html>
